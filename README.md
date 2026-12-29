@@ -25,21 +25,6 @@ python train.py
 This writes frames to `frames/` (before training and for the best robot found), joins
 them into `movie.mp4`, and saves the training loss curve to `loss.png`. 
 
-**In Colab:** upload this folder, then run
-
-```
-%cd evobot
-!pip install -r requirements.txt
-!python train.py
-```
-
-and show the movie in a new cell:
-
-```python
-from render import show_movie
-show_movie()
-```
-
 ## What is where
 
 | File | What it does | Change it to... |
