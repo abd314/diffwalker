@@ -1,0 +1,4 @@
+taichi
+numpy
+matplotlib
+ipython  # only for show_movie() / show_loss() in a notebook
