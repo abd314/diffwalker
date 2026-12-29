@@ -1,8 +1,8 @@
 # DiffWalker
 
-A square robot made of springs learns to move right. The simulator is
+A robot made of springs learns to move right. The simulator is
 differentiable (written in [Taichi](https://www.taichi-lang.org/)), so training
-can work out exactly how each brain weight affected the result.
+the neural net can work out exactly how each brain weight affected the result.
 
 ## Run it
 
@@ -23,7 +23,7 @@ python train.py
 ```
 
 This writes frames to `frames/` (before training and for the best robot found), joins
-them into `movie.mp4`, and saves the training loss curve to `loss.png`.
+them into `movie.mp4`, and saves the training loss curve to `loss.png`. 
 
 **In Colab:** upload this folder, then run
 
@@ -56,20 +56,6 @@ show_movie()
 Imports only go one way:
 `config -> robot -> fields -> brain -> physics -> train`, with `render` and `plotloss` used by `train`.
 
-## One time step
-
-`step_one(t)` in `physics.py`:
-
-```
-positions[t-1] --> calculate_center --> sensors_to_hidden --> hidden_to_motors
-      |                 center[t]           hidden[t]           actuation[t]
-      |                                                              |
-      +------------------> simulate_springs <------------------------+
-      |                         | spring forces
-      +------------------> simulate_objects --> positions[t]
-```
-
-`positions[t]` is written last, so everything before it must read `t-1`.
 
 ## One training step
 
@@ -82,5 +68,7 @@ This repeats 20 times. A step can make the robot worse, so `main()` remembers th
 brain and uses it for the movie. Each run starts from random weights, so results vary:
 if the robot barely moves, run it again.
 
-See [CODE_REVIEW.md](CODE_REVIEW.md) for the bugs that were found and fixed.
+
+
+
 
